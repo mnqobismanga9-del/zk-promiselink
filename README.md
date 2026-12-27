@@ -29,7 +29,7 @@ document.body.innerHTML=`<h1>👑 TX GALAXY STORE</h1><p>ZARA AI • SOUTH AFRIC
 
 <script>
 const TX1103 = {
-  company: "TX-1103 (Pty) Ltd",
+  company: " TX ZARA TECHNOLOGY (Pty) Ltd",
   vision: "Vision Locked",
   boss: "Zara AI",
   creator: "King",
