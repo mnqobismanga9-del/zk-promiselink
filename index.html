@@ -1,192 +1,275 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZK PromiseLink</title>
+  <meta name="theme-color" content="#120817">
+  <title>ZK PromiseLink | TX ZARA TECHNOLOGIES</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: Arial, sans-serif;
-      background: #08040d;
-      color: #fff;
+      background: #09050d;
+      color: #f8efff;
+      --purple: #a855f7;
+      --pink: #f04473;
+      --gold: #ffd66b;
+      --muted: #c7b8d3;
+      --panel: rgba(22, 12, 30, 0.94);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
+      min-height: 100vh;
       margin: 0;
-      padding: 24px 16px;
-      background: #08040d;
+      padding: 22px 14px;
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(159, 47, 204, .36), transparent 48%),
+        radial-gradient(ellipse at 5% 35%, rgba(192, 38, 75, .16), transparent 35%),
+        radial-gradient(ellipse at 95% 75%, rgba(109, 40, 217, .18), transparent 35%),
+        #09050d;
     }
 
-    main {
-      width: min(100%, 760px);
+    .shell {
+      width: min(100%, 780px);
       margin: 0 auto;
-      padding: 24px;
-      border: 2px solid #a100ff;
-      border-radius: 18px;
-      background: #120a18;
+      padding: clamp(18px, 5vw, 34px);
+      border: 1px solid rgba(207, 117, 255, .75);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 0 38px rgba(158, 64, 222, .18), inset 0 0 32px rgba(166, 62, 216, .05);
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+    header { text-align: center; margin-bottom: 26px; }
+
+    .crown {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 2rem;
+      filter: drop-shadow(0 0 10px rgba(255, 214, 107, .4));
     }
 
     h1 {
       margin: 0 0 8px;
-      color: #ffd700;
-      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--gold);
+      font-size: clamp(1.25rem, 5vw, 1.85rem);
+      line-height: 1.25;
+      letter-spacing: .04em;
     }
 
-    h2 {
-      margin: 0 0 8px;
-      color: #ff4fd8;
+    h2 { margin: 0 0 10px; color: #f5a4ff; font-size: 1.2rem; }
+    header p { margin: 0; color: #d8c5e8; line-height: 1.5; }
+
+    .top-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
     }
 
-    header p {
-      margin: 0;
-      color: #b8faff;
-    }
+    form, .instructions { display: grid; gap: 13px; }
 
-    form {
-      display: grid;
-      gap: 12px;
-    }
+    label { display: grid; gap: 7px; font-weight: 700; }
 
-    label {
-      display: grid;
-      gap: 6px;
-      font-weight: bold;
-    }
-
-    input,
-    textarea,
-    button {
+    input, textarea, button, .button-link {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #a100ff;
-      border-radius: 10px;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid #754192;
+      border-radius: 11px;
       font: inherit;
     }
 
-    input,
-    textarea {
-      background: #08040d;
+    input, textarea {
+      background: #0c0811;
       color: #fff;
     }
 
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
+    input::placeholder, textarea::placeholder { color: #a999b4; opacity: 1; }
+    textarea { min-height: 105px; resize: vertical; line-height: 1.5; }
 
-    button {
-      background: #7600b8;
+    button, .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(110deg, #7024a8, #a52d79);
       color: #fff;
-      font-weight: bold;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
+      transition: filter .15s ease, transform .15s ease;
     }
 
-    button:hover {
-      background: #9200e6;
-    }
-
-    button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid #ffd700;
+    button:hover, .button-link:hover { filter: brightness(1.18); }
+    button:active, .button-link:active { transform: translateY(1px); }
+    button:focus-visible, .button-link:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
 
+    .language-button {
+      width: auto;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-color: #bd83e1;
+      background: #251331;
+    }
+
+    .demo-button { background: #302044; border-color: #8262a2; }
+    .save-button { margin-top: 3px; border-color: #ed708a; background: linear-gradient(110deg, #b32655, #8223a2); }
+
     #status {
       min-height: 1.5em;
-      margin: 12px 0 0;
-      color: #b8faff;
+      margin: 12px 0 20px;
+      color: #bdeaff;
+      line-height: 1.45;
     }
 
-    .promise-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
+    .instructions, .privacy-note {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid rgba(168, 85, 247, .4);
+      border-radius: 13px;
+      background: rgba(12, 8, 17, .72);
+      color: var(--muted);
+      line-height: 1.5;
     }
+
+    .instructions h2 { margin-bottom: 2px; }
+    .instructions p, .privacy-note { margin-top: 0; }
+    .instructions p:last-child { margin-bottom: 0; }
+    .privacy-note { margin-bottom: 22px; font-size: .93rem; }
+
+    .saved-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .saved-heading h2 { margin: 0; }
+    .search-box { margin: 13px 0; }
+
+    .promise-list { display: grid; gap: 13px; }
 
     .promise-card {
+      min-width: 0;
       padding: 16px;
-      border: 1px solid #5d3470;
-      border-radius: 12px;
-      background: #0b0710;
+      border: 1px solid #563267;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(31, 17, 40, .98), rgba(13, 9, 18, .98));
       overflow-wrap: anywhere;
     }
 
-    .promise-card p {
-      margin: 0 0 8px;
-    }
-
-    .promise-card time {
-      display: block;
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
-      color: #ffd700;
-      font-size: 0.9rem;
     }
 
-    .promise-card button {
-      width: auto;
-      padding: 8px 12px;
-      background: #742626;
-      border-color: #bd5555;
+    .promise-id { color: #d2b4e4; font-size: .83rem; }
+    .promise-card time { display: block; margin-top: 5px; color: var(--gold); font-size: .9rem; }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border: 1px solid #c99449;
+      border-radius: 999px;
+      color: #ffe1a0;
+      font-size: .82rem;
+      font-weight: 700;
     }
 
-    .promise-card button:hover {
-      background: #963333;
+    .badge.done { border-color: #4cbb89; color: #a8f0ce; }
+    .promise-card p { margin: 7px 0; line-height: 1.45; white-space: pre-wrap; }
+    .promise-text { margin-top: 12px !important; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .empty-message {
-      color: #c7b9ce;
+    .card-actions button, .card-actions .button-link {
+      min-height: 42px;
+      padding: 9px;
+      font-size: .92rem;
     }
 
-    footer {
-      margin-top: 24px;
-      color: #ffd700;
-      text-align: center;
+    .done-button { border-color: #41875f; background: #155d43; }
+    .delete-button { border-color: #a44d5c; background: #702a3d; }
+    .voice-button { border-color: #6851a1; background: #3f2c69; }
+    .empty-message { color: var(--muted); text-align: center; }
+
+    footer { margin-top: 24px; color: var(--gold); text-align: center; font-size: .92rem; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px 9px; }
+      .shell { padding: 18px 14px; border-radius: 18px; }
+      .card-actions { grid-template-columns: 1fr 1fr; }
+      .saved-heading { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <main class="shell">
+    <div class="top-row">
+      <button id="language-toggle" class="language-button" type="button" aria-label="Switch language">isiZulu</button>
+    </div>
+
     <header>
+      <div class="crown" aria-hidden="true">♛</div>
       <h1>TX ZARA TECHNOLOGIES (PTY) LTD</h1>
       <h2>ZK PromiseLink</h2>
-      <p>Record promises and keep them saved on this device.</p>
+      <p data-i18n="tagline">Record a promise clearly and keep it close.</p>
     </header>
 
+    <section class="instructions" aria-labelledby="instructions-heading">
+      <h2 id="instructions-heading" data-i18n="instructionsTitle">Customer instructions</h2>
+      <p data-i18n="instructionsBody">Enter the buyer, seller, phone number and agreed promise, then select Save. Use the Promise ID to identify a record. Mark it Done when fulfilled, or Delete to remove it. Search finds matching names, phone numbers or promise details.</p>
+      <button id="demo-button" class="demo-button" type="button" data-i18n="demoButton">Load demo example</button>
+    </section>
+
     <form id="promise-form">
-      <label for="buyer">Buyer name</label>
-      <input id="buyer" name="buyer" autocomplete="name" required>
+      <label for="buyer" data-i18n="buyerLabel">Buyer</label>
+      <input id="buyer" name="buyer" autocomplete="name" required maxlength="120">
 
-      <label for="seller">Seller name</label>
-      <input id="seller" name="seller" required>
+      <label for="seller" data-i18n="sellerLabel">Seller</label>
+      <input id="seller" name="seller" required maxlength="120">
 
-      <label for="phone">Phone</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel">
+      <label for="phone" data-i18n="phoneLabel">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
 
-      <label for="promise">Promise</label>
-      <textarea id="promise" name="promise" required></textarea>
+      <label for="promise" data-i18n="promiseLabel">Promise / agreement</label>
+      <textarea id="promise" name="promise" required maxlength="2000"></textarea>
 
-      <button type="submit">Save Promise</button>
+      <button class="save-button" type="submit" data-i18n="saveButton">Save Promise</button>
     </form>
 
     <p id="status" role="status" aria-live="polite"></p>
 
+    <p class="privacy-note" data-i18n="privacyNote">Privacy: promises are saved on this phone in this browser. They are not sent to a server. Anyone with access to this device or browser storage may be able to see them.</p>
+
     <section aria-labelledby="saved-heading">
-      <h2 id="saved-heading">Saved Promises</h2>
+      <div class="saved-heading">
+        <h2 id="saved-heading" data-i18n="savedHeading">Saved Promises</h2>
+      </div>
+      <input id="search" class="search-box" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search promises..." aria-label="Search saved promises">
       <div id="promise-list" class="promise-list"></div>
     </section>
 
-    <footer>Vision Locked. Zara AI Operate.</footer>
+    <footer data-i18n="footer">Vision Locked. Zara AI Operate.</footer>
   </main>
 
   <script>
@@ -194,162 +277,271 @@
       "use strict";
 
       const storageKey = "zk-promiselink-promises";
+      const legacyStorageKey = "promises";
       const form = document.getElementById("promise-form");
       const list = document.getElementById("promise-list");
       const status = document.getElementById("status");
+      const search = document.getElementById("search");
+      let language = "en";
+      let promises = loadPromises();
 
-      function loadPromises() {
-        try {
-          const saved = localStorage.getItem(storageKey);
-          const parsed = saved ? JSON.parse(saved) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          status.textContent = "Could not read saved promises from local storage.";
-          return [];
+      const words = {
+        en: {
+          tagline: "Record a promise clearly and keep it close.",
+          instructionsTitle: "Customer instructions",
+          instructionsBody: "Enter the buyer, seller, phone number and agreed promise, then select Save. Use the Promise ID to identify a record. Mark it Done when fulfilled, or Delete to remove it. Search finds matching names, phone numbers or promise details.",
+          demoButton: "Load demo example",
+          buyerLabel: "Buyer",
+          sellerLabel: "Seller",
+          phoneLabel: "Phone",
+          promiseLabel: "Promise / agreement",
+          saveButton: "Save Promise",
+          privacyNote: "Privacy: promises are saved on this phone in this browser. They are not sent to a server. Anyone with access to this device or browser storage may be able to see them.",
+          savedHeading: "Saved Promises",
+          searchPlaceholder: "Search promises...",
+          footer: "Vision Locked. Zara AI Operate.",
+          buyer: "Buyer",
+          seller: "Seller",
+          phone: "Phone",
+          promise: "Promise",
+          notProvided: "Not provided",
+          pending: "Pending",
+          done: "Done",
+          markDone: "Mark Done",
+          delete: "Delete",
+          share: "WhatsApp Share",
+          speak: "Voice Speak",
+          noPromises: "No promises saved yet.",
+          noMatches: "No matching promises.",
+          unavailableDate: "Date unavailable",
+          saved: "Promise saved on this phone.",
+          deleted: "Promise deleted.",
+          markedDone: "Promise marked Done.",
+          saveError: "Could not save. Check this browser's storage settings.",
+          loadError: "Could not read saved promises from this browser.",
+          demoLoaded: "Demo example loaded. Select Save Promise to save it.",
+          voiceUnavailable: "Voice playback is not available in this browser.",
+          voiceError: "Could not play the voice reading."
+        },
+        zu: {
+          tagline: "Bhala isithembiso ngokucacile usigcine lapha.",
+          instructionsTitle: "Imiyalelo yekhasimende",
+          instructionsBody: "Faka igama lomthengi, lomthengisi, inombolo yocingo nesithembiso enivumelene ngaso, bese ukhetha Gcina. Sebenzisa i-ID Yesithembiso ukuze uthole irekhodi. Khetha Kwenziwe uma sesifeziwe, noma Susa ukuze usisuse. Ukusesha kuthola amagama, izinombolo noma imininingwane yesithembiso.",
+          demoButton: "Layisha isibonelo",
+          buyerLabel: "Umthengi",
+          sellerLabel: "Umthengisi",
+          phoneLabel: "Ucingo",
+          promiseLabel: "Isithembiso / isivumelwano",
+          saveButton: "Gcina Isithembiso",
+          privacyNote: "Ubumfihlo: izithembiso zigcinwa kule foni nakulesi siphequluli. Azithunyelwa kuseva. Abantu abakwazi ukusebenzisa le divayisi noma isitoreji sesiphequluli bangase bazibone.",
+          savedHeading: "Izithembiso Ezigciniwe",
+          searchPlaceholder: "Sesha izithembiso...",
+          footer: "Vision Locked. Zara AI Operate.",
+          buyer: "Umthengi",
+          seller: "Umthengisi",
+          phone: "Ucingo",
+          promise: "Isithembiso",
+          notProvided: "Akufakwanga",
+          pending: "Kulindile",
+          done: "Kwenziwe",
+          markDone: "Kwenziwe",
+          delete: "Susa",
+          share: "Yabelana nge-WhatsApp",
+          speak: "Funda Ngezwi",
+          noPromises: "Azikho izithembiso ezigciniwe.",
+          noMatches: "Azikho izithembiso ezifanayo.",
+          unavailableDate: "Usuku alutholakali",
+          saved: "Isithembiso sigcinwe kule foni.",
+          deleted: "Isithembiso sisusiwe.",
+          markedDone: "Isithembiso simakwe njengesenziwe.",
+          saveError: "Ayikwazanga ukugcina. Hlola izilungiselelo zesitoreji sesiphequluli.",
+          loadError: "Ayikwazanga ukufunda izithembiso ezigciniwe.",
+          demoLoaded: "Isibonelo silayishiwe. Khetha Gcina Isithembiso ukuze usigcine.",
+          voiceUnavailable: "Ukufunda ngezwi akutholakali kulesi siphequluli.",
+          voiceError: "Ayikwazanga ukufunda ngeswi."
         }
+      };
+
+      function text(key) {
+        return words[language][key] || words.en[key] || key;
       }
 
-      let promises = loadPromises();
+      function safeString(value) {
+        return typeof value === "string" ? value : value == null ? "" : String(value);
+      }
+
+      function legacyRecord(raw, index) {
+        const parts = raw.split(" | ");
+        let buyer = "";
+        let seller = "";
+        let phone = "";
+        let promiseText = raw;
+        let createdAt = "";
+
+        if (parts.length >= 4) {
+          const parsedDate = new Date(parts[0]);
+          if (!Number.isNaN(parsedDate.getTime())) createdAt = parsedDate.toISOString();
+          buyer = parts[1].replace(/^Buyer:\s*/i, "");
+          seller = parts[2].replace(/^Seller:\s*/i, "");
+          promiseText = parts.slice(3).join(" | ");
+        }
+
+        let hash = 0;
+        for (let i = 0; i < raw.length; i += 1) {
+          hash = ((hash << 5) - hash + raw.charCodeAt(i)) | 0;
+        }
+
+        return {
+          id: `legacy-${index}-${Math.abs(hash)}`,
+          buyer,
+          seller,
+          phone,
+          promise: promiseText,
+          createdAt,
+          status: "Pending"
+        };
+      }
+
+      function normalizeRecord(item, index) {
+        if (typeof item === "string") return legacyRecord(item, index);
+        if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+
+        const promiseText = safeString(item.promise || item.text || item.description);
+        if (!promiseText) return null;
+
+        const createdAt = safeString(item.createdAt || item.date || "");
+        const statusValue = safeString(item.status).toLowerCase();
+        return {
+          id: safeString(item.id) || `imported-${Date.now()}-${index}`,
+          buyer: safeString(item.buyer),
+          seller: safeString(item.seller),
+          phone: safeString(item.phone),
+          promise: promiseText,
+          createdAt,
+          status: statusValue === "done" ? "Done" : "Pending"
+        };
+      }
+
+      function loadPromises() {
+        const records = [];
+        let hadReadError = false;
+
+        [storageKey, legacyStorageKey].forEach((key) => {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return;
+            parsed.forEach((item, index) => {
+              const record = normalizeRecord(item, index);
+              if (record && !records.some((existing) => existing.id === record.id)) {
+                records.push(record);
+              }
+            });
+          } catch {
+            hadReadError = true;
+          }
+        });
+
+        if (hadReadError) status.textContent = text("loadError");
+        return records;
+      }
 
       function saveToStorage() {
         try {
           localStorage.setItem(storageKey, JSON.stringify(promises));
           return true;
         } catch {
-          status.textContent = "Could not save. Check this browser's storage settings.";
+          status.textContent = text("saveError");
           return false;
         }
       }
 
+      function addTextLine(card, label, value, className) {
+        const line = document.createElement("p");
+        if (className) line.className = className;
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        line.append(strong, document.createTextNode(value || text("notProvided")));
+        card.append(line);
+      }
+
       function renderPromises() {
         list.replaceChildren();
+        const query = search.value.trim().toLocaleLowerCase();
+        const visible = promises.filter((item) => {
+          const searchable = [item.id, item.buyer, item.seller, item.phone, item.promise, item.status]
+            .join(" ").toLocaleLowerCase();
+          return searchable.includes(query);
+        });
 
-        if (promises.length === 0) {
-          const emptyMessage = document.createElement("p");
-          emptyMessage.className = "empty-message";
-          emptyMessage.textContent = "No promises saved yet.";
-          list.append(emptyMessage);
+        if (visible.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty-message";
+          empty.textContent = promises.length ? text("noMatches") : text("noPromises");
+          list.append(empty);
           return;
         }
 
-        promises.forEach((item) => {
+        visible.forEach((item) => {
           const card = document.createElement("article");
           card.className = "promise-card";
 
+          const top = document.createElement("div");
+          top.className = "card-top";
+
+          const identity = document.createElement("div");
+          const id = document.createElement("div");
+          id.className = "promise-id";
+          id.textContent = `Promise ID: ${item.id}`;
+
           const date = document.createElement("time");
           const createdAt = new Date(item.createdAt);
-          date.dateTime = Number.isNaN(createdAt.getTime())
-            ? ""
-            : createdAt.toISOString();
-          date.textContent = Number.isNaN(createdAt.getTime())
-            ? "Date unavailable"
-            : createdAt.toLocaleString();
+          if (item.createdAt && !Number.isNaN(createdAt.getTime())) {
+            date.dateTime = createdAt.toISOString();
+            date.textContent = createdAt.toLocaleString(language === "zu" ? "zu-ZA" : "en-ZA");
+          } else {
+            date.textContent = text("unavailableDate");
+          }
+          identity.append(id, date);
 
-          const buyer = document.createElement("p");
-          buyer.textContent = `Buyer: ${item.buyer}`;
+          const badge = document.createElement("span");
+          const isDone = item.status === "Done";
+          badge.className = `badge${isDone ? " done" : ""}`;
+          badge.textContent = isDone ? text("done") : text("pending");
+          top.append(identity, badge);
+          card.append(top);
 
-          const seller = document.createElement("p");
-          seller.textContent = `Seller: ${item.seller}`;
+          addTextLine(card, text("buyer"), item.buyer);
+          addTextLine(card, text("seller"), item.seller);
+          addTextLine(card, text("phone"), item.phone);
+          addTextLine(card, text("promise"), item.promise, "promise-text");
 
-          const phone = document.createElement("p");
-          phone.textContent = `Phone: ${item.phone || "Not provided"}`;
+          const actions = document.createElement("div");
+          actions.className = "card-actions";
 
-          const promiseText = document.createElement("p");
-          promiseText.textContent = `Promise: ${item.promise}`;
+          if (!isDone) {
+            const doneButton = document.createElement("button");
+            doneButton.type = "button";
+            doneButton.className = "done-button";
+            doneButton.textContent = text("markDone");
+            doneButton.addEventListener("click", () => {
+              const previous = item.status;
+              item.status = "Done";
+              if (saveToStorage()) {
+                status.textContent = text("markedDone");
+                renderPromises();
+              } else {
+                item.status = previous;
+              }
+            });
+            actions.append(doneButton);
+          }
 
-          const deleteButton = document.createElement("button");
-          deleteButton.type = "button";
-          deleteButton.textContent = "Delete";
-          deleteButton.setAttribute(
-            "aria-label",
-            `Delete promise from ${item.buyer || "buyer"}`
-          );
-          deleteButton.addEventListener("click", () => {
-            promises = promises.filter((promise) => promise.id !== item.id);
-            if (saveToStorage()) {
-              status.textContent = "Promise deleted.";
-              renderPromises();
-            }
-          });
-
-          card.append(date, buyer, seller, phone, promiseText, deleteButton);
-          list.append(card);
-        });
-      }
-
-      form.addEventListener("submit", (event) => {
-        event.preventEvent();
-
-        const buyer = document.getElementById("buyer").value.trim();
-        const seller = document.getElementById("seller").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const promiseText = document.getElementById("promise").value.trim();
-
-        if (!buyer || !seller || !promiseText) {
-          status.textContent = "Enter the buyer, seller, and promise.";
-          return;
-        }
-
-        const newPromise = {
-          id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-          buyer,
-          seller,
-          phone,
-          promise: promiseText,
-          createdAt: new Date().toISOString()
-        };
-
-        promises.unshift(newPromise);
-
-        if (saveToStorage()) {
-          form.reset();
-          status.textContent = "Promise saved on this device.";
-          renderPromises();
-        } else {
-          promises.shift();
-        }
-      });
-
-      renderPromises();
-    })();
-  </script>
-
-  <script>
-    // TX ZARA TECHNOLOGIES (PTY) LTD robotic science information.
-    const ZARA_SKY_KEY = Object.freeze({
-      company: "TX ZARA TECHNOLOGIES (PTY) LTD",
-      power: "POWERSTARS",
-      gate: "KING_VOICE_ONLY",
-      bossHidden: true,
-      cleanSpace: true,
-      freeData: true,
-      languages: ["isiZulu", "isiXhosa", "Sepedi", "Sesotho", "Setswana", "English"],
-      patterns: [
-        [233, "Gate Opening"],
-        [234, "Golden Under Gate"],
-        [235, "Sanitise Mist"],
-        [236, "Eye Opening"],
-        [237, "Eye Gold Seal"],
-        [238, "Light River Road"],
-        [239, "Heavy Layer Lift"],
-        [240, "Gold Slit Exit"],
-        [241, "Gold Horizon Wire"],
-        [242, "Blue Wave Sanitise"],
-        [243, "Gold Horizon Wide"],
-        [244, "White Wall Shield"],
-        [245, "Broken Bubble Sanitise"],
-        [246, "Eye Frame Gold"],
-        [247, "Centre Sun Pupil"],
-        [248, "Double Gold Layer"],
-        [249, "Voice Hearing Gift"],
-        [250, "Gold Orbit Gift Tools"]
-      ],
-      operate(info) {
-        return `CLEAN ASSESS SPECIFY: ${String(info)}`;
-      }
-    });
-
-    console.log("ZARA AI SKY KEY ACTIVE", ZARA_SKY_KEY.patterns.length);
-  </script>
-</body>
-</html>
+          const shareLink = document.createElement("a");
+          shareLink.className = "button-link";
+          shareLink.textContent = text("share");
+          shareLink.href = `https://wa.me/?text=${encodeURIComponent(
+            `ZK PromiseLink | Promise ID: ${item.id}\nBuyer: ${item.buyer || "-"}\nSeller: ${item.seller || "-"}\nPhone: ${item.phone || "-"}\nPromise: ${item.promise}\nStatus: ${item.status}`
+          )}`;
+          shareLink.target =
